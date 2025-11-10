@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SharpEdge Barbers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1 class="logo">
+    <span class="icon-left">✂️</span>
+    SharpEdge
+    <span class="icon-right">💈</span>
+  </h1>
+
+  <div class="hamburger">☰</div>
+
+  <nav>
+    <a href="#home" id="nav-home">Home</a>
+    <a href="#services" id="nav-services">Services</a>
+    <a href="#reviews" id="nav-reviews">Reviews</a>
+    <a href="#contact" id="nav-contact">Contact</a>
+    <span class="language-switcher">
+      <a href="?lang=en" class="active">EN</a> | 
+      <a href="?lang=ro">RO</a>
+    </span>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h2 id="hero-title">Fresh Cuts. Clean Style.</h2>
+    <p id="hero-text">Professional barbers in Brașov — fast, friendly and precise.</p>
+
+    <div class="hero-buttons">
+      <a class="Button" id="book-btn" href="#contact">Book Appointment</a>
+      <a class="Button outline" id="services-btn" href="#services">See Services</a>
+    </div>
+
+    <div class="tag-buttons">
+      <span id="tag1">Haircut + Beard Trim</span>
+      <span id="tag2">Walk-ins welcome</span>
+      <span id="tag3">WhatsApp bookings</span>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <h2 id="services-title">Our Services</h2>
+
+  <div class="service-container">
+    <div class="service-card">
+      <h3 id="service1-title">Haircut</h3>
+      <p id="service1-text">Classic or modern cuts</p>
+      <span class="price">50 RON</span>
+      <div class="pay-wrapper">
+        <a class="pay-btn whatsapp-service" data-service="Haircut" data-price="50 RON">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <h3 id="service2-title">Beard Trim</h3>
+      <p id="service2-text">Sharp and stylish</p>
+      <span class="price">30 RON</span>
+      <div class="pay-wrapper">
+        <a class="pay-btn whatsapp-service" data-service="Beard Trim" data-price="30 RON">Book Now</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <h3 id="service3-title">Full Package</h3>
+      <p id="service3-text">Haircut + Beard Trim</p>
+      <span class="price">70 RON</span>
+      <div class="pay-wrapper">
+        <a class="pay-btn whatsapp-service" data-service="Full Package" data-price="70 RON">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <h2 id="reviews-title">Customer Reviews</h2>
+  <div class="review-container">
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p id="review1-text">"Best haircut I've had in Romania. Super friendly guys."</p>
+      <span id="review1-author">— Michael</span>
+    </div>
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p id="review2-text">"They take their time and focus on detail. Recommend!"</p>
+      <span id="review2-author">— Andrei</span>
+    </div>
+    <div class="review-card">
+      ⭐⭐⭐⭐⭐
+      <p id="review3-text">"Booked via WhatsApp, quick and easy. 10/10 service."</p>
+      <span id="review3-author">— David</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 id="contact-title">Book an Appointment</h2>
+  <form id="bookingForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <input type="tel" id="phone" placeholder="Your phone number" required>
+    <input type="date" id="date" required>
+    <select id="time" required></select> <!-- changed to select -->
+    <button type="submit" class="Button" id="send-btn">Send to WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  <p id="footer-text">© 2025 SharpEdge Barbers • Brașov • All rights reserved.</p>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const hamburger = document.querySelector(".hamburger");
+  const nav = document.querySelector("nav");
+  hamburger.addEventListener("click", () => nav.classList.toggle("active"));
+
+  // WhatsApp buttons
+  const barberWhatsApp = "447871637862";
+  document.querySelectorAll(".whatsapp-service").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const service = btn.getAttribute("data-service");
+      const price = btn.getAttribute("data-price");
+      const msg = `Hello! I'd like to book a *${service}* (${price}). Are you available today?`;
+      window.open(`https://wa.me/${barberWhatsApp}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+  });
+
+  // TRANSLATIONS
+  const translations = {
+    en: {
+      "nav-home":"Home", "nav-services":"Services", "nav-reviews":"Reviews", "nav-contact":"Contact",
+      "hero-title":"Fresh Cuts. Clean Style.", "hero-text":"Professional barbers in Brașov — fast, friendly and precise.",
+      "book-btn":"Book Appointment", "services-btn":"See Services",
+      "tag1":"Haircut + Beard Trim", "tag2":"Walk-ins welcome", "tag3":"WhatsApp bookings",
+      "services-title":"Our Services",
+      "service1-title":"Haircut", "service1-text":"Classic or modern cuts",
+      "service2-title":"Beard Trim", "service2-text":"Sharp and stylish",
+      "service3-title":"Full Package", "service3-text":"Haircut + Beard Trim",
+      "reviews-title":"Customer Reviews",
+      "review1-text":'"Best haircut I\'ve had in Romania. Super friendly guys."', "review1-author":"— Michael",
+      "review2-text":'"They take their time and focus on detail. Recommend!"', "review2-author":"— Andrei",
+      "review3-text":'"Booked via WhatsApp, quick and easy. 10/10 service."', "review3-author":"— David",
+      "contact-title":"Book an Appointment",
+      "name":"Your name", "phone":"Your phone number", "send-btn":"Send to WhatsApp",
+      "footer-text":"© 2025 SharpEdge Barbers • Brașov • All rights reserved."
+    },
+    ro: {
+      "nav-home":"Acasă", "nav-services":"Servicii", "nav-reviews":"Recenzii", "nav-contact":"Contact",
+      "hero-title":"Tunsori Proaspete. Stil Curat.", "hero-text":"Frizeri profesioniști în Brașov — rapid, prietenos și precis.",
+      "book-btn":"Rezervă o programare", "services-btn":"Vezi Servicii",
+      "tag1":"Tunsoare + Barbă", "tag2":"Se primesc fără programare", "tag3":"Rezervări WhatsApp",
+      "services-title":"Serviciile Noastre",
+      "service1-title":"Tunsoare", "service1-text":"Tunsori clasice sau moderne",
+      "service2-title":"Contur Barbă", "service2-text":"Ascuțit și elegant",
+      "service3-title":"Pachet Complet", "service3-text":"Tunsoare + Barbă",
+      "reviews-title":"Recenzii Clienți",
+      "review1-text":'"Cea mai bună tunsoare din România. Foarte prietenoși."', "review1-author":"— Michael",
+      "review2-text":'"Își iau timp și atenție la detalii. Recomand!"', "review2-author":"— Andrei",
+      "review3-text":'"Rezervat prin WhatsApp, rapid și ușor. Serviciu 10/10."', "review3-author":"— David",
+      "contact-title":"Rezervă o Programare",
+      "name":"Numele tău", "phone":"Numărul tău de telefon", "send-btn":"Trimite pe WhatsApp",
+      "footer-text":"© 2025 SharpEdge Barbers • Brașov • Toate drepturile rezervate."
+    }
+  };
+
+  document.querySelectorAll('.language-switcher a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const lang = this.getAttribute('href').split('=')[1];
+
+      document.querySelectorAll('.language-switcher a').forEach(a => a.classList.remove('active'));
+      this.classList.add('active');
+
+      Object.keys(translations[lang]).forEach(id => {
+        const el = document.getElementById(id);
+        if(el) {
+          if(el.tagName === 'INPUT') el.placeholder = translations[lang][id];
+          else el.textContent = translations[lang][id];
+        }
+      });
+    });
+  });
+</script>
+
+<script>
+  // Time slots with half-hour increments
+  const timeSelect = document.getElementById("time");
+  const startHour = 9;
+  const endHour = 17;
+
+  function populateTimes() {
+    const bookedTimes = JSON.parse(localStorage.getItem("bookedTimes") || "[]");
+    timeSelect.innerHTML = "";
+
+    for (let h = startHour; h < endHour; h++) {
+      ["00", "30"].forEach(min => {
+        const timeStr = `${h.toString().padStart(2,"0")}:${min}`;
+        if (!bookedTimes.includes(timeStr)) {
+          const option = document.createElement("option");
+          option.value = timeStr;
+          option.textContent = timeStr;
+          timeSelect.appendChild(option);
+        }
+      });
+    }
+  }
+
+  populateTimes();
+
+  document.getElementById("bookingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const phone = document.getElementById("phone").value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    if(!time) return alert("Please select an available time.");
+
+    let bookedTimes = JSON.parse(localStorage.getItem("bookedTimes") || "[]");
+    bookedTimes.push(time);
+    localStorage.setItem("bookedTimes", JSON.stringify(bookedTimes));
+
+    const url = `https://wa.me/447871637862?text=${encodeURIComponent(
+      `Hello! My name is ${name}. I would like to book an appointment on ${date} at ${time}. My phone number is ${phone}.`
+    )}`;
+    window.open(url, "_blank");
+
+    this.reset();
+    populateTimes();
+  });
+</script>
+
+</body>
+</html>
